@@ -3,6 +3,7 @@
 import { getBrowserStorage } from './favourites.js';
 import { initThemeToggle } from './theme.js';
 import { initCatWidget } from './cat-widget.js';
+import { initParticles } from './particles.js';
 import { initPageTransitions } from './page-transition.js';
 import { initLoadingVeil } from './loading-veil.js';
 
@@ -12,5 +13,6 @@ if (themeButton instanceof HTMLButtonElement) {
 }
 
 initLoadingVeil();
+initParticles();
 initCatWidget('../assets/img/cat/');
 initPageTransitions();

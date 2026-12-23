@@ -10,7 +10,11 @@
     <link rel="preload" href="../assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
-        if (localStorage.getItem('nannya:theme') === 'dark') {
+        if (
+          localStorage.getItem('nannya:theme') === 'dark' ||
+          (!localStorage.getItem('nannya:theme') &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
           document.documentElement.dataset.theme = 'dark';
         }
       } catch (error) {
@@ -35,6 +39,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="about-shell">
+      <div class="home-particles" id="page-particles" aria-hidden="true"></div>
       <header class="site-header">
         <div class="site-header__inner">
           <a class="wordmark" href="../" aria-label="NANNYAGRAM — home">
@@ -71,7 +76,7 @@
             <p class="profile-card__role">The one who built this</p>
             <a
               class="btn btn--primary profile-card__btn"
-              href="https://www.instagram.com/arptshram1"
+              href="https://www.instagram.com/arptshrma1"
               data-detect-ignore="all-caps-body"
               target="_blank"
               rel="noopener noreferrer"

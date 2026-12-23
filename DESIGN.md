@@ -220,7 +220,7 @@ metadata loads (the player reads the video's own duration). Regeneration:
 
 ## 7. Performance notes
 
-- JS: 61.7 kB minified total (21.6 kB gzip) across 10 files; CSS 43.9 kB
+- JS: 62.0 kB minified total (21.8 kB gzip) across 11 files; CSS 44.2 kB
   (10.8 kB gzip). Media (98.2 MB of WebM) is never bundled into JS/CSS sizes —
   and, thanks to virtualization, almost never resident in the player either.
 - One video decodes at a time; exactly one source is attached at any moment.
@@ -256,9 +256,9 @@ metadata loads (the player reads the video's own duration). Regeneration:
 | Lint | `npm run lint` | Clean (ESLint 10 flat config) |
 | Type check | `npm run typecheck` | Clean (`tsc` strict `checkJs`) |
 | Unit tests | `npm run test` | 34 passed, 0 failed (`reel-model`, `favourites`, `theme`) |
-| Build | `npm run build` | 199 files, 103412.0 kB total; CSS 43.9 kB (10.8 kB gzip), JS 61.7 kB (21.6 kB gzip), HTML 24.6 kB (6.6 kB gzip), media 100555.0 kB (84 WebM), images 2666.7 kB; 66 HTML/CSS refs, 168 data refs, 17 icon symbols validated |
-| E2E verification | `npm run verify` | 53 passed, 0 failed across 9 scenarios; screenshots in `artifacts/screenshots/`, JSON in `artifacts/verify-report.json` |
-| Detect (rendered lint) | `bun scripts/detect-run.mjs --reflow --config detect.json <urls>` | **0 errors, 0 warnings**, 39 advisories |
+| Build | `npm run build` | 200 files, 103414.6 kB total; CSS 44.2 kB (10.8 kB gzip), JS 62.0 kB (21.8 kB gzip), HTML 26.6 kB (7.4 kB gzip), media 100555.0 kB (84 WebM), images 2666.7 kB; 66 HTML/CSS refs, 168 data refs, 17 icon symbols validated |
+| E2E verification | `npm run verify` | 54 passed, 0 failed across 9 scenarios; screenshots in `artifacts/screenshots/`, JSON in `artifacts/verify-report.json` |
+| Detect (rendered lint) | `bun scripts/detect-run.mjs --reflow --config detect.json <urls>` | **0 errors, 0 warnings**, 41 advisories |
 
 E2E scenarios: homepage desktop + 360x640 / 360x560 / 768x1024 / 1280x720
 no-scroll fits (cards *and* captions on-screen at every shape), pixel-type
@@ -283,9 +283,9 @@ The bundled detect CLI needs `Bun.WebView` (unavailable here), so
 playwright-core at 1440x900, 390x844, and the reflow matrix (320–1440) with
 the 320px unbroken-token stress pass.
 
-- **Advisories (39, deliberate):** 35 x `hard-offset-shadow`, 3 x
+- **Advisories (41, deliberate):** 35 x `hard-offset-shadow`, 4 x
   `repeating-stripes-gradient`, 1 x `em-dash-overuse` (the hero lede's single
-  em-dash). Hard offset block shadows
+  em-dash), 1 x `bounce-easing` (butterfly float). Hard offset block shadows
   and the pixel-grid canvas *are* the Minecraft brief; waiving them wholesale
   would hide real findings elsewhere, so they stand as documented advisories.
 - **Waivers:** `all-caps-body` only on short uppercase pixel labels/buttons

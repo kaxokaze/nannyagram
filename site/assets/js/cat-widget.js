@@ -471,15 +471,15 @@ export function initCatWidget(baseUrl) {
 
       currentPerch = isReelsPage ? 'bottomLeft' : 'home';
 
-      // Home: start on the footer border below the "Home is you" panel.
+      // Home/about: start on the footer border — under the "Home is you"
+      // panel where there is one, otherwise at the zone's left edge.
       if (!isReelsPage) {
         window.requestAnimationFrame(() => {
-          const hero = document.querySelector('.hero__copy');
-          if (!hero) return;
-          const heroRect = hero.getBoundingClientRect();
           const w = button.offsetWidth || 96;
           const bounds = wanderBounds(w);
-          const left = Math.min(Math.max(heroRect.left + 8, bounds.min), bounds.max);
+          const hero = document.querySelector('.hero__copy');
+          const wanted = hero ? hero.getBoundingClientRect().left + 8 : bounds.min;
+          const left = Math.min(Math.max(wanted, bounds.min), bounds.max);
           button.style.right = 'auto';
           button.style.bottom = `${footerBottomPx()}px`;
           button.style.left = `${left}px`;

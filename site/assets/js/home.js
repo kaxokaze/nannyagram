@@ -6,6 +6,7 @@ import { buildReelsHref, normalizeReels, pickRandomReels } from './reel-model.js
 import { getBrowserStorage } from './favourites.js';
 import { initThemeToggle } from './theme.js';
 import { initCatWidget } from './cat-widget.js';
+import { initParticles } from './particles.js';
 import { initPageTransitions } from './page-transition.js';
 import { initLoadingVeil } from './loading-veil.js';
 
@@ -109,20 +110,7 @@ function renderCards() {
 rollButton.addEventListener('click', renderCards);
 renderCards();
 
-// Ambient Minecraft particles: a few two-tone pixel squares drifting up
-// the page (CSS-only motion, transform/opacity, off under reduced-motion).
-const particlesRoot = document.getElementById('home-particles');
-if (particlesRoot instanceof HTMLElement) {
-  for (let i = 0; i < 16; i += 1) {
-    const particle = document.createElement('span');
-    const tone = i % 3 === 1 ? ' home-particle--g' : i % 3 === 2 ? ' home-particle--v' : '';
-    particle.className = `home-particle${tone}`;
-    particle.style.setProperty('--x', `${((i * 61) % 97) + 1}%`);
-    particle.style.setProperty('--d', `${9 + (i % 5) * 1.8}s`);
-    particle.style.setProperty('--dl', `${-((i * 7) % 11)}s`);
-    particlesRoot.append(particle);
-  }
-}
+initParticles();
 
 // Footer: NABIYA wordmark repeated with squared hearts, two identical
 // halves so the CSS train loops seamlessly moving left to right.

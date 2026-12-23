@@ -561,6 +561,19 @@ async function scenarioHomeDesktop(browser, base) {
     assert.equal(light, null);
   });
 
+  await check('home: dark follows the OS colour scheme by default', async () => {
+    const darkContext = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      colorScheme: 'dark',
+    });
+    const darkPage = await darkContext.newPage();
+    await darkPage.goto(`${base}/`, { waitUntil: 'load' });
+    assert.equal(await darkPage.evaluate(() => document.documentElement.dataset.theme ?? null), 'dark');
+    assert.equal(await darkPage.evaluate(() => localStorage.getItem('nannya:theme')), null);
+    assert.equal(await darkPage.locator('#theme-toggle').getAttribute('aria-pressed'), 'true');
+    await darkContext.close();
+  });
+
   await shot(page, 'home-desktop.png');
 
   await check('about: made-with-heart heading, squared PFPs, Instagram buttons, copyright, cat', async () => {
@@ -570,7 +583,7 @@ async function scenarioHomeDesktop(browser, base) {
     await sleep(700);
     const info = await page.evaluate(() => ({
       title: (document.querySelector('.about-title')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
-      igArpit: document.querySelector('a[href="https://www.instagram.com/arptshram1"]') !== null,
+      igArpit: document.querySelector('a[href="https://www.instagram.com/arptshrma1"]') !== null,
       igNabiya: document.querySelector('a[href="https://www.instagram.com/ghosttkiss_"]') !== null,
       copy: document.querySelector('.about-copy')?.textContent ?? '',
       cats: document.querySelectorAll('.cat-widget').length,

@@ -109,7 +109,7 @@ npm run verify     # production build + Playwright E2E (42 checks, 9 scenarios) 
 ```
 
 Latest results: lint/typecheck clean, 34 unit tests pass, build validates all
-66 HTML/CSS refs, 168 data refs and 17 icon symbols, E2E 53/53, detect lint
+66 HTML/CSS refs, 168 data refs and 17 icon symbols, E2E 54/54, detect lint
 0 errors / 0 warnings. Details,
 screenshots (`artifacts/screenshots/`), and honest limits (Chrome-only,
 headless Fullscreen API, no screen-reader session, no Lighthouse) are in

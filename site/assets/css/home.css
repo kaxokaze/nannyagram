@@ -282,58 +282,12 @@ body.home-page {
   font-size: 0.6875rem;
 }
 
-/* ---------- Ambient pixel particles + entrances ---------- */
-
-.home-particles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
+/* Ambient particles live in base.css (shared by all pages). */
 
 .home-main,
 .home-footer {
   position: relative;
   z-index: 1;
-}
-
-.home-particle {
-  position: absolute;
-  bottom: -14px;
-  left: var(--x, 50%);
-  width: 7px;
-  height: 7px;
-  background: var(--color-raspberry);
-  opacity: 0;
-  animation: particle-rise var(--d, 12s) linear infinite;
-  animation-delay: var(--dl, 0s);
-}
-
-.home-particle--g {
-  background: var(--color-grapefruit);
-}
-
-.home-particle--v {
-  background: var(--color-vanilla);
-  border: 1px solid var(--pixel-outline);
-}
-
-@keyframes particle-rise {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateY(-108vh);
-    opacity: 0;
-  }
 }
 
 .hero__copy {

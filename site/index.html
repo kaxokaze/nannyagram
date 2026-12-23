@@ -11,7 +11,11 @@
     <link rel="preload" href="./assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
-        if (localStorage.getItem('nannya:theme') === 'dark') {
+        if (
+          localStorage.getItem('nannya:theme') === 'dark' ||
+          (!localStorage.getItem('nannya:theme') &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
           document.documentElement.dataset.theme = 'dark';
         }
       } catch (error) {
@@ -49,7 +53,7 @@
     </script>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="home-shell">
-      <div class="home-particles" id="home-particles" aria-hidden="true"></div>
+      <div class="home-particles" id="page-particles" aria-hidden="true"></div>
       <header class="site-header home-header">
         <div class="site-header__inner">
           <a class="wordmark" href="./" aria-label="NANNYAGRAM — home">

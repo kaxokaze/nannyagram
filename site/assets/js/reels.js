@@ -18,6 +18,7 @@ import {
 import { FAVOURITES_STORAGE_KEY, createFavouriteStore, getBrowserStorage } from './favourites.js';
 import { initThemeToggle } from './theme.js';
 import { initCatWidget } from './cat-widget.js';
+import { initParticles } from './particles.js';
 import { initPageTransitions } from './page-transition.js';
 import { initLoadingVeil } from './loading-veil.js';
 
@@ -1191,6 +1192,7 @@ if (themeButtonEl instanceof HTMLButtonElement) {
 }
 
 initLoadingVeil();
+initParticles();
 initCatWidget('../assets/img/cat/');
 initPageTransitions();
 
