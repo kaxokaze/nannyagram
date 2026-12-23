@@ -581,7 +581,7 @@ async function scenarioHomeDesktop(browser, base) {
     assert.match(info.title, /by Arpit/i);
     assert.equal(info.igArpit, true, 'Arpit Instagram button/link missing');
     assert.equal(info.igNabiya, true, 'Nabiya Instagram button/link missing');
-    assert.match(info.copy, /© 2026 Arpit/);
+    assert.match(info.copy, /© 2026 Nannyagram/);
     assert.ok(info.cats >= 1, 'cat widget present on about page');
     assert.equal(info.pfps, 2, 'two squared PFPs (Arpit + Nabiya)');
     await until(async () => (await page.locator('#load-veil').count()) === 0, 'about veil removed', 4000);

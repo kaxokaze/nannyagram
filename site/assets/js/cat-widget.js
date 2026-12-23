@@ -124,6 +124,16 @@ const COMPLIMENT_LINES = [
 export function initCatWidget(baseUrl) {
   if (document.querySelector('.cat-widget')) return;
 
+  // The cat lives in the middle 60% of the screen width (20% margins each
+  // side, at least 20px), so it never covers the side borders or text there.
+  /** @param {number} catWidth @returns {{ min: number, max: number }} */
+  function wanderBounds(catWidth) {
+    const edge = window.innerWidth - catWidth >= 40 ? 20 : 8;
+    const min = Math.max(edge, window.innerWidth * 0.2);
+    const max = Math.min(window.innerWidth - catWidth - edge, window.innerWidth * 0.8 - catWidth);
+    return { min, max: Math.max(min, max) };
+  }
+
   /**
    * @param {number} variant 0..2
    * @param {boolean} small
@@ -207,7 +217,7 @@ export function initCatWidget(baseUrl) {
     let width = 80;
     let height = 80;
     /** @type {(() => void) | null} */
-    let snapBackMain = null;
+    let snapBackFn = null;
 
     button.addEventListener('pointerdown', (event) => {
       button.style.transition = '';
@@ -238,10 +248,9 @@ export function initCatWidget(baseUrl) {
         button.style.bottom = 'auto';
       }
       if (moved) {
-        const edge = window.innerWidth - width >= 40 ? 20 : 8;
-        const maxLeft = Math.max(edge, window.innerWidth - width - edge);
+        const bounds = wanderBounds(width);
         const maxTop = Math.max(0, window.innerHeight - height);
-        const left = Math.min(Math.max(originLeft + dx, edge), maxLeft);
+        const left = Math.min(Math.max(originLeft + dx, bounds.min), bounds.max);
         const top = Math.min(Math.max(originTop + dy, 0), maxTop);
         button.style.left = `${left}px`;
         button.style.top = `${top}px`;
@@ -260,7 +269,7 @@ export function initCatWidget(baseUrl) {
         } catch {
           /* already released */
         }
-        if (main) snapBackMain?.();
+        snapBackFn?.();
       }
     }
     button.addEventListener('pointerup', endDrag);
@@ -289,6 +298,90 @@ export function initCatWidget(baseUrl) {
       window.setTimeout(() => buddy.classList.remove('is-summoning'), 450);
     });
 
+    /**
+     * Move the cat to a left/bottom anchor, optionally passing behind
+     * the reels frame (z-index -1 while crossing it).
+     * @param {number} leftPx
+     * @param {number} bottomPx
+     * @param {number} durationMs
+     * @param {boolean} behind
+     */
+    function setPos(leftPx, bottomPx, durationMs, behind) {
+      const rect = button.getBoundingClientRect();
+      if (behind) button.style.zIndex = '-1';
+      button.style.transition = 'none';
+      button.style.right = 'auto';
+      button.style.top = 'auto';
+      button.style.left = `${rect.left}px`;
+      button.style.bottom = `${window.innerHeight - rect.bottom}px`;
+      void button.offsetWidth;
+      const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      button.style.transition = `left ${durationMs}ms ${ease}, bottom ${durationMs}ms ${ease}`;
+      window.requestAnimationFrame(() => {
+        button.style.left = `${leftPx}px`;
+        button.style.bottom = `${bottomPx}px`;
+      });
+      window.setTimeout(() => {
+        button.style.zIndex = '40';
+        button.style.transition = '';
+      }, durationMs + 90);
+    }
+
+    /** @param {number} durationMs */
+    function walkBob(durationMs) {
+      button.classList.add('is-walking');
+      window.setTimeout(() => button.classList.remove('is-walking'), durationMs);
+    }
+
+    /** @returns {Array<{ name: string, left: number, bottom: number }>} */
+    function reelsPerches() {
+      const w = button.offsetWidth || 64;
+      const bounds = wanderBounds(w);
+      return [
+        { name: 'bottomLeft', left: bounds.min, bottom: 0 },
+        { name: 'bottomRight', left: bounds.max, bottom: 0 },
+      ];
+    }
+
+    /** @returns {number} Footer height so the cat sticks to its top border. */
+    function footerBottomPx() {
+      const footer = document.querySelector('footer');
+      return footer ? footer.offsetHeight : 40;
+    }
+
+    // Every cat returns to its border when dropped (main cat below has
+    // perch-aware routing; buddies snap to the nearest border point).
+    snapBackFn = () => {
+      if (!document.body.classList.contains('reels-page')) {
+        const w = button.offsetWidth || 52;
+        const rect = button.getBoundingClientRect();
+        const bounds = wanderBounds(w);
+        const left = Math.min(Math.max(rect.left, bounds.min), bounds.max);
+        setPos(left, footerBottomPx(), 550, false);
+        walkBob(550);
+        return;
+      }
+      const rect = button.getBoundingClientRect();
+      const size = button.offsetWidth || 52;
+      const cx = rect.left + size / 2;
+      const cy = rect.top + size / 2;
+      const perches = reelsPerches();
+      let best = perches[0];
+      let bestDist = Number.POSITIVE_INFINITY;
+      for (const perch of perches) {
+        const px = perch.left + size / 2;
+        const py = window.innerHeight - perch.bottom - size / 2;
+        const d = Math.hypot(px - cx, py - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = perch;
+        }
+      }
+      if (!best) return;
+      walkBob(550);
+      setPos(best.left, best.bottom, 650, Math.abs(best.left - rect.left) > 300);
+    };
+
     // --- Speech bubble + autonomous wandering (main cat only) ---
     if (main && bubble) {
       const bubbleEl = bubble;
@@ -314,72 +407,11 @@ export function initCatWidget(baseUrl) {
         sayTimer = window.setTimeout(() => bubbleEl.classList.remove('is-visible'), holdMs);
       }
 
-      /**
-       * Move the cat to a left/bottom anchor, optionally passing behind
-       * the reels frame (z-index -1 while crossing it).
-       * @param {number} leftPx
-       * @param {number} bottomPx
-       * @param {number} durationMs
-       * @param {boolean} behind
-       */
-      function setPos(leftPx, bottomPx, durationMs, behind) {
-        const rect = button.getBoundingClientRect();
-        if (behind) button.style.zIndex = '-1';
-        button.style.transition = 'none';
-        button.style.right = 'auto';
-        button.style.top = 'auto';
-        button.style.left = `${rect.left}px`;
-        button.style.bottom = `${window.innerHeight - rect.bottom}px`;
-        void button.offsetWidth;
-        const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
-        button.style.transition = `left ${durationMs}ms ${ease}, bottom ${durationMs}ms ${ease}`;
-        window.requestAnimationFrame(() => {
-          button.style.left = `${leftPx}px`;
-          button.style.bottom = `${bottomPx}px`;
-        });
-        window.setTimeout(() => {
-          button.style.zIndex = '40';
-          button.style.transition = '';
-        }, durationMs + 90);
-      }
-
-      /** @param {number} durationMs */
-      function walkBob(durationMs) {
-        button.classList.add('is-walking');
-        window.setTimeout(() => button.classList.remove('is-walking'), durationMs);
-      }
-
-      function jumpArc() {
-        button.animate(
-          [
-            { transform: 'translateY(0)' },
-            { transform: 'translateY(-24px)', offset: 0.45 },
-            { transform: 'translateY(0)' },
-          ],
-          { duration: 600, easing: 'ease-out' },
-        );
-      }
-
-      /** @returns {Array<{ name: string, left: number, bottom: number }>} */
-      function reelsPerches() {
-        const w = button.offsetWidth || 64;
-        const keysEl = document.querySelector('.reels-hints');
-        /** @type {Array<{ name: string, left: number, bottom: number }>} */
-        const list = [];
-        if (keysEl && getComputedStyle(keysEl).display !== 'none') {
-          list.push({ name: 'keys', left: 26, bottom: 140 });
-        }
-        list.push({ name: 'bottomRight', left: Math.max(20, window.innerWidth - 20 - w), bottom: 0 });
-        list.push({ name: 'bottomLeft', left: 20, bottom: 0 });
-        return list;
-      }
-
       function hop() {
         const widthNow = button.offsetWidth || 96;
         if (!isReelsPage) {
-          const edge = window.innerWidth - widthNow >= 40 ? 20 : 8;
-          const maxLeft = Math.max(edge, window.innerWidth - widthNow - edge);
-          const left = edge + Math.random() * Math.max(0, maxLeft - edge);
+          const bounds = wanderBounds(widthNow);
+          const left = bounds.min + Math.random() * Math.max(0, bounds.max - bounds.min);
           const dist = Math.abs(left - button.getBoundingClientRect().left);
           const dur = Math.min(1600, Math.max(650, Math.round(dist * 1.4)));
           setPos(left, footerBottomPx(), dur, false);
@@ -398,27 +430,17 @@ export function initCatWidget(baseUrl) {
           next = perches[(perches.indexOf(next) + 1) % perches.length];
         }
         const crossing = Math.abs(next.left - button.getBoundingClientRect().left) > 300;
-        if (currentPerch === 'keys' || next.name === 'keys') jumpArc();
-        else walkBob(700);
+        walkBob(700);
         setPos(next.left, next.bottom, crossing ? 900 : 700, crossing);
         currentPerch = next.name;
       }
 
-      /** @returns {number} Footer height so the cat sticks to its top border. */
-      function footerBottomPx() {
-        const footer = document.querySelector('footer');
-        return footer ? footer.offsetHeight : 40;
-      }
-
-      snapBackMain = () => {
+      snapBackFn = () => {
         if (!isReelsPage) {
           const w = button.offsetWidth || 96;
           const rect = button.getBoundingClientRect();
-          const edge = window.innerWidth - w >= 40 ? 20 : 8;
-          const left = Math.min(
-            Math.max(rect.left, edge),
-            Math.max(edge, window.innerWidth - w - edge),
-          );
+          const bounds = wanderBounds(w);
+          const left = Math.min(Math.max(rect.left, bounds.min), bounds.max);
           setPos(left, footerBottomPx(), 550, false);
           walkBob(550);
           currentPerch = 'home';
@@ -442,18 +464,12 @@ export function initCatWidget(baseUrl) {
         }
         if (!best) return;
         const crossing = Math.abs(best.left - rect.left) > 300;
-        if (best.name === 'keys') jumpArc();
-        else walkBob(550);
+        walkBob(550);
         setPos(best.left, best.bottom, 650, crossing);
         currentPerch = best.name;
       };
 
-      const keysAtInit = document.querySelector('.reels-hints');
-      currentPerch = isReelsPage
-        ? keysAtInit && getComputedStyle(keysAtInit).display !== 'none'
-          ? 'keys'
-          : 'bottomRight'
-        : 'home';
+      currentPerch = isReelsPage ? 'bottomLeft' : 'home';
 
       // Home: start on the footer border below the "Home is you" panel.
       if (!isReelsPage) {
@@ -462,11 +478,8 @@ export function initCatWidget(baseUrl) {
           if (!hero) return;
           const heroRect = hero.getBoundingClientRect();
           const w = button.offsetWidth || 96;
-          const edge = window.innerWidth - w >= 40 ? 20 : 8;
-          const left = Math.min(
-            Math.max(heroRect.left + 8, edge),
-            Math.max(edge, window.innerWidth - w - edge),
-          );
+          const bounds = wanderBounds(w);
+          const left = Math.min(Math.max(heroRect.left + 8, bounds.min), bounds.max);
           button.style.right = 'auto';
           button.style.bottom = `${footerBottomPx()}px`;
           button.style.left = `${left}px`;

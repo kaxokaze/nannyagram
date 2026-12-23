@@ -33,6 +33,20 @@
       </div>
     </div>
     <noscript><style>.load-veil{display:none}</style></noscript>
+    <script>
+      window.__veilT0 = performance.now();
+      document.addEventListener('DOMContentLoaded', function () {
+        window.__veilHandled = true;
+        var minMs = document.body.classList.contains('reels-page') ? 60 : 1050;
+        var extra = Math.max(0, minMs - (performance.now() - window.__veilT0));
+        setTimeout(function () {
+          var v = document.getElementById('load-veil');
+          if (!v) return;
+          v.classList.add('is-done');
+          setTimeout(function () { v.remove(); }, document.body.classList.contains('reels-page') ? 200 : 380);
+        }, extra);
+      });
+    </script>
     <a class="skip-link" href="#reels-main">Skip to reels</a>
 
     <div class="reels-shell">

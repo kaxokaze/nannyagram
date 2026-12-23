@@ -62,7 +62,7 @@ body.home-page {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: start;
-  gap: 10px;
+  gap: 10px 14px;
   color: var(--text-accent);
   font-size: clamp(0.6875rem, 0.55rem + 0.25vw, 0.75rem);
   letter-spacing: 0.06em;
@@ -92,7 +92,7 @@ body.home-page {
 }
 
 .hero__lede {
-  max-width: 30rem;
+  max-width: none;
   color: var(--text-muted);
   font-size: 0.8125rem;
   line-height: 1.75;
@@ -552,6 +552,7 @@ body.home-page {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(8px, 1.4vw, 16px);
     align-content: center;
+    align-items: stretch;
   }
 
   .reel-card {
@@ -567,7 +568,7 @@ body.home-page {
   }
 
   .reel-card__caption {
-    flex: none;
+    flex: 1 1 auto;
     font-size: 0.6875rem;
     -webkit-line-clamp: 8;
     padding: 8px;

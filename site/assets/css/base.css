@@ -515,18 +515,15 @@ button:disabled {
 }
 
 body.reels-page .cat-widget {
-  right: 20px;
+  left: 20%;
+  right: auto;
   bottom: 0;
   width: 64px;
   height: 64px;
 }
 
-/* Desktop reels: perched on the top border of the Keys hint box. */
 @media (min-width: 1180px) {
   body.reels-page .cat-widget {
-    left: 26px;
-    right: auto;
-    bottom: 140px;
     width: 128px;
     height: 128px;
   }
@@ -647,6 +644,14 @@ body.reels-page .cat-widget--small {
   pointer-events: none;
 }
 
+body.reels-page .load-veil {
+  transition-duration: 0.18s;
+}
+
+body.reels-page .load-veil__fill {
+  animation-duration: 0.45s;
+}
+
 .load-veil__box {
   display: flex;
   flex-direction: column;
@@ -747,7 +752,7 @@ body.is-leaving .reels-shell {
   bottom: calc(100% + 10px);
   z-index: 2;
   width: max-content;
-  max-width: 230px;
+  max-width: min(230px, 52vw);
   padding: 7px 9px;
   border: 2px solid var(--color-ink);
   background: var(--color-vanilla);
