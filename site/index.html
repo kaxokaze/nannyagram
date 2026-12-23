@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NANNYAGRAM — Home is you</title>
+    <meta name="description" content="NANNYAGRAM — Arpit's Minecraft-pixel love-reel corner. Home is you, my favourite person, always." />
+    <meta name="theme-color" content="#F5E9D0" />
+    <meta name="view-transition" content="same-origin" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('nannya:theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        /* Storage blocked — keep the light default. */
+      }
+    </script>
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/home.css" />
+    <script type="module" src="./assets/js/home.js"></script>
+  </head>
+  <body class="home-page">
+    <div class="load-veil" id="load-veil" aria-hidden="true">
+      <div class="load-veil__box">
+        <img class="load-veil__cat" src="./assets/img/cat/cat_idle_1.png" width="128" height="128" alt="" />
+        <p class="load-veil__word pixel" data-detect-ignore="all-caps-body">NANNYAGRAM</p>
+        <div class="load-veil__bar"><span class="load-veil__fill"></span></div>
+        <p class="load-veil__hint pixel" data-detect-ignore="all-caps-body">loading love</p>
+      </div>
+    </div>
+    <noscript><style>.load-veil{display:none}</style></noscript>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="home-shell">
+      <div class="home-particles" id="home-particles" aria-hidden="true"></div>
+      <header class="site-header home-header">
+        <div class="site-header__inner">
+          <a class="wordmark" href="./" aria-label="NANNYAGRAM — home">
+            <span class="wordmark__mark" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="./assets/img/icons.svg#icon-pixel-heart"></use></svg></span>
+            <span>NANNYA<span class="wordmark__gram">GRAM</span></span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="./" aria-current="page">Home</a>
+            <a class="nav-link" href="./reels/">Reels</a>
+            <a class="nav-link nav-link--about" href="./about/">About</a>
+          </nav>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch to dark theme">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/img/icons.svg#icon-moon"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main" id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <p class="hero__eyebrow pixel-label" data-detect-ignore="all-caps-body kicker-above-heading hero-eyebrow-chip undersized-ui-text">
+              <span class="pixel-dot" aria-hidden="true"></span>
+              <span>"reels bekr hai instagram pr, hainaw?"</span>
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              Home is you,
+              <span class="hero__title-pixel pixel" data-detect-ignore="all-caps-body">my favourite person, always</span>
+            </h1>
+            <p class="hero__lede">I built this little corner of the internet so you can press play and remember how deeply loved you are — today, tomorrow, always.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./reels/">
+                <span data-detect-ignore="all-caps-body">Open reels</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/img/icons.svg#icon-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <section class="moments" aria-labelledby="moments-title">
+            <div class="moments__head">
+              <h2 class="moments__title pixel" id="moments-title" data-detect-ignore="all-caps-body">Random moments</h2>
+              <button class="btn btn--quiet btn--small" id="roll-again" type="button" aria-label="Roll again">
+                <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="./assets/img/icons.svg#icon-shuffle"></use></svg>
+                <span data-detect-ignore="all-caps-body">Roll again</span>
+              </button>
+            </div>
+            <p class="moments__note">Tap a card, my girl.</p>
+            <ul class="reel-cards" id="reel-cards"></ul>
+            <p class="moments__empty" id="moments-empty" hidden>
+              No reels yet. Add clips to <code>site/assets/data/reels.js</code> and they will appear here.
+            </p>
+            <p class="sr-only" id="moments-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer home-footer">
+        <div class="site-footer__inner">
+          <div class="footer-marquee" aria-label="NANNYAGRAM">
+            <div class="footer-track" id="footer-track" aria-hidden="true" data-detect-ignore="marquee body-text-viewport-edge"></div>
+            <span class="sr-only">NANNYAGRAM — home is you, my favourite person, always.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <noscript><p class="noscript-note">NABIYA needs JavaScript to show random reels. You can still <a href="./reels/">open the Reels page</a>.</p></noscript>
+  </body>
+</html>

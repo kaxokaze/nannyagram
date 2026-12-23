@@ -1,0 +1,4 @@
+{
+  "allowFonts": ["Inter", "Press Start 2P"],
+  "allowEasings": ["cubic-bezier(0.22, 1, 0.36, 1)"]
+}

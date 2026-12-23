@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reels — NANNYAGRAM</title>
+    <meta name="description" content="NANNYAGRAM Reels — a full-screen vertical feed of love reels by Arpit. Home is you, my favourite person, always." />
+    <meta name="theme-color" content="#F5E9D0" />
+    <meta name="view-transition" content="same-origin" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('nannya:theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        /* Storage blocked — keep the light default. */
+      }
+    </script>
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/reels.css" />
+    <script type="module" src="../assets/js/reels.js"></script>
+  </head>
+  <body class="reels-page">
+    <div class="load-veil" id="load-veil" aria-hidden="true">
+      <div class="load-veil__box">
+        <img class="load-veil__cat" src="../assets/img/cat/cat_idle_1.png" width="128" height="128" alt="" />
+        <p class="load-veil__word pixel" data-detect-ignore="all-caps-body">NANNYAGRAM</p>
+        <div class="load-veil__bar"><span class="load-veil__fill"></span></div>
+        <p class="load-veil__hint pixel" data-detect-ignore="all-caps-body">loading love</p>
+      </div>
+    </div>
+    <noscript><style>.load-veil{display:none}</style></noscript>
+    <a class="skip-link" href="#reels-main">Skip to reels</a>
+
+    <div class="reels-shell">
+      <header class="reels-top">
+        <a class="wordmark" href="../" aria-label="NANNYAGRAM — home">
+          <span class="wordmark__mark" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-pixel-heart"></use></svg></span>
+          <span data-detect-ignore="text-occlusion">NANNYA<span class="wordmark__gram">GRAM</span></span>
+        </a>
+        <div class="reels-top__actions">
+          <button class="reel-top-btn" id="fav-filter" type="button" aria-pressed="false" aria-label="Show favourites only">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-heart"></use></svg>
+            <span class="reel-top-btn__label">Favourites</span>
+            <span class="reel-top-btn__count" id="fav-count">0</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch to dark theme">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-moon"></use></svg>
+          </button>
+          <button class="icon-btn" id="fullscreen-toggle" type="button" aria-label="Enter full screen" aria-pressed="false" title="Full screen">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-expand"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="reels-main" id="reels-main">
+        <h1 class="sr-only">NABIYA reels — you're my girl</h1>
+        <div class="reels-viewport" id="reels-viewport" role="region" aria-label="Reels feed. Scroll or use arrow keys to move between reels." tabindex="0">
+          <div class="reels-spacer" id="reel-spacer-top" aria-hidden="true"></div>
+          <div class="reels-spacer" id="reel-spacer-bottom" aria-hidden="true"></div>
+        </div>
+
+        <section class="reels-empty" id="reels-empty" aria-labelledby="reels-empty-title" hidden>
+          <div class="reels-empty__card">
+            <p class="pixel-label" data-detect-ignore="all-caps-body">
+              <span class="pixel-dot" aria-hidden="true"></span>
+              <span>NANNYAGRAM</span>
+            </p>
+            <h2 class="reels-empty__title" id="reels-empty-title">No reels yet</h2>
+            <p class="reels-empty__text" id="reels-empty-text">When a first reel is added, it will show up here.</p>
+            <button class="btn btn--primary" id="reels-empty-action" type="button" hidden data-detect-ignore="all-caps-body">Show all reels</button>
+            <a class="btn btn--quiet" href="../" data-detect-ignore="all-caps-body">Back home</a>
+          </div>
+        </section>
+      </main>
+
+      <aside class="reels-hints" id="reels-hints" aria-hidden="true">
+        <p class="reels-hints__title">Keys</p>
+        <p><kbd>↑</kbd> <kbd>↓</kbd> Move</p>
+        <p><kbd>Space</kbd> Play / pause</p>
+        <p><kbd>M</kbd> Mute · <kbd>L</kbd> Like</p>
+        <p><kbd>F</kbd> Full screen</p>
+      </aside>
+
+      <div class="love-popup" id="love-popup" hidden role="dialog" aria-modal="true" aria-labelledby="love-popup-question">
+        <div class="love-popup__card">
+          <svg class="butterfly butterfly--1" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+            <g class="butterfly__wings">
+              <path d="M15 12C8 3 2 4 4 10c1.5 4 7 4 11 2Zm2 0c7-9 13-8 11-2-1.5 4-7 4-11 2Z"/>
+              <path d="M15 13c-6 0-10 3-8 6 2 3 7 0 8-4Zm2 0c6 0 10 3 8 6-2 3-7 0-8-4Z"/>
+            </g>
+            <ellipse cx="16" cy="12" rx="1.6" ry="6"/>
+            <path d="M15 7 11 3M17 7l4-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <svg class="butterfly butterfly--2" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+            <g class="butterfly__wings">
+              <path d="M15 12C8 3 2 4 4 10c1.5 4 7 4 11 2Zm2 0c7-9 13-8 11-2-1.5 4-7 4-11 2Z"/>
+              <path d="M15 13c-6 0-10 3-8 6 2 3 7 0 8-4Zm2 0c6 0 10 3 8 6-2 3-7 0-8-4Z"/>
+            </g>
+            <ellipse cx="16" cy="12" rx="1.6" ry="6"/>
+            <path d="M15 7 11 3M17 7l4-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <svg class="butterfly butterfly--3" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+            <g class="butterfly__wings">
+              <path d="M15 12C8 3 2 4 4 10c1.5 4 7 4 11 2Zm2 0c7-9 13-8 11-2-1.5 4-7 4-11 2Z"/>
+              <path d="M15 13c-6 0-10 3-8 6 2 3 7 0 8-4Zm2 0c6 0 10 3 8 6-2 3-7 0-8-4Z"/>
+            </g>
+            <ellipse cx="16" cy="12" rx="1.6" ry="6"/>
+            <path d="M15 7 11 3M17 7l4-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <button class="love-popup__close" id="love-popup-close" type="button" aria-label="Close"><span aria-hidden="true">×</span></button>
+          <p class="love-popup__label pixel" data-detect-ignore="all-caps-body">A tiny question</p>
+          <h2 class="love-popup__question" id="love-popup-question">Do you like Arpit?</h2>
+          <p class="love-popup__sub">Choose wisely — both answers count.</p>
+          <div class="love-popup__actions">
+            <button class="btn btn--primary" id="love-popup-yes-1" type="button" data-detect-ignore="all-caps-body">Yes</button>
+            <button class="btn btn--quiet" id="love-popup-yes-2" type="button" data-detect-ignore="all-caps-body">Yes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" id="reels-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <noscript><p class="noscript-note">Reels needs JavaScript to load and play clips. You can still <a href="../">return to the homepage</a>.</p></noscript>
+
+    <template id="reel-slide-template">
+      <article class="reel-slide" data-index="" data-reel-id="" data-active="false">
+        <div class="reel-frame">
+          <img class="reel-poster" alt="" width="540" height="960" loading="lazy" decoding="async" />
+          <video class="reel-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+          <button class="reel-tap" type="button" data-control="tap" aria-label="Pause reel">
+            <span class="reel-glyph" aria-hidden="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-pause"></use></svg>
+            </span>
+            <span class="reel-spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="reel-error" hidden>
+            <svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-alert"></use></svg>
+            <p class="reel-error__title pixel" data-detect-ignore="all-caps-body">This reel didn't load</p>
+            <p class="reel-error__text">The clip could not be played. Try again, or jump to the next reel.</p>
+            <div class="reel-error__actions">
+              <button class="btn btn--primary btn--small" type="button" data-control="retry">
+                <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-retry"></use></svg>
+                <span>Try again</span>
+              </button>
+              <button class="btn btn--quiet-on-media btn--small" type="button" data-control="error-next">Next reel</button>
+            </div>
+          </div>
+
+          <div class="reel-overlay">
+            <div class="reel-meta" data-detect-ignore="nested-cards">
+              <div class="reel-repost" data-repost hidden>
+                <span class="reel-repost__pfpwrap">
+                  <img class="reel-repost__pfp" src="../assets/img/arpit-pfp.jpg" alt="" width="96" height="96" loading="lazy" decoding="async" />
+                  <svg class="icon reel-repost__icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-repost"></use></svg>
+                </span>
+                <span class="reel-repost__text">
+                  <span class="reel-repost__name">Arpit</span>
+                  <span class="reel-repost__label">Reposted</span>
+                </span>
+              </div>
+              <p class="reel-caption" data-detect-ignore="text-occlusion"></p>
+            </div>
+            <div class="reel-progress">
+              <input class="reel-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek within reel" disabled />
+              <span class="reel-time">0:00 / 0:00</span>
+            </div>
+            <div class="reel-controls">
+              <button class="reel-ctrl" type="button" data-control="prev" aria-label="Previous reel" disabled>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-chevron-up"></use></svg>
+              </button>
+              <button class="reel-ctrl reel-ctrl--primary" type="button" data-control="play" aria-label="Pause reel" aria-pressed="false">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-pause"></use></svg>
+              </button>
+              <button class="reel-ctrl" type="button" data-control="mute" aria-label="Unmute reel" aria-pressed="false">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-volume-x"></use></svg>
+              </button>
+              <button class="reel-ctrl" type="button" data-control="next" aria-label="Next reel" disabled>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-chevron-down"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reel-rail">
+            <button class="reel-rail-btn" type="button" data-control="fav" aria-label="Save to favourites" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-heart"></use></svg>
+              <svg class="rail-infinity" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-infinity"></use></svg>
+            </button>
+            <button class="reel-rail-btn" type="button" data-control="comment" aria-label="Open comments" aria-pressed="false" aria-haspopup="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-comment"></use></svg>
+              <svg class="rail-infinity" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-infinity"></use></svg>
+            </button>
+          </div>
+
+          <div class="reel-burst" aria-hidden="true">
+            <svg class="icon reel-burst__heart" focusable="false"><use href="../assets/img/icons.svg#icon-heart"></use></svg>
+          </div>
+
+          <div class="reel-comments-backdrop" data-comments-backdrop hidden></div>
+
+          <section class="reel-comments" data-comments hidden aria-label="Comments for this reel" role="dialog" aria-modal="false">
+            <div class="reel-comments__head">
+              <h3 class="reel-comments__title pixel" data-detect-ignore="all-caps-body">Comments</h3>
+              <button class="reel-comments__close" type="button" data-control="comments-close" aria-label="Close comments"><span aria-hidden="true">×</span></button>
+            </div>
+            <ul class="reel-comments__list"></ul>
+            <p class="reel-comments__empty">Be the first to reply.</p>
+            <form class="reel-comments__form">
+              <input class="reel-comments__input" type="text" maxlength="140" placeholder="Comment…" aria-label="Add a comment" autocomplete="off" />
+              <button class="btn btn--primary btn--small" type="submit" data-detect-ignore="all-caps-body">Post</button>
+            </form>
+          </section>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

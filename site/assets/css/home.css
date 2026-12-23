@@ -1,0 +1,578 @@
+/* NANNYAGRAM home — one fixed pixel screen: hero copy + three random moments. */
+
+body.home-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--pixel-grid), var(--canvas);
+}
+
+.home-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.home-header .site-header__inner {
+  min-height: 48px;
+  padding-block: 5px;
+}
+
+.home-main {
+  min-height: 0;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: clamp(4px, 1.4vh, 18px) var(--gutter) clamp(4px, 1.4vh, 16px);
+  overflow: hidden;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(8px, 1.8vh, 20px);
+  height: 100%;
+  min-height: 0;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(6px, 1.2vh, 14px);
+  min-width: 0;
+  max-width: 34rem;
+  padding: clamp(12px, 2vh, 20px);
+  border: 3px solid var(--pixel-outline);
+  /* Translucent canvas, not a solid white cover: the pixel grid shows
+     through and the panel reads as a tinted glass block. */
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  box-shadow: 6px 6px 0 0 var(--pixel-shadow);
+}
+
+.hero__eyebrow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+  color: var(--text-accent);
+  font-size: clamp(0.6875rem, 0.55rem + 0.25vw, 0.75rem);
+  letter-spacing: 0.06em;
+}
+
+.hero__title {
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: clamp(1.25rem, 1rem + 1.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--color-grapefruit) 42%, transparent);
+}
+
+.hero__title-pixel {
+  display: block;
+  margin-top: clamp(6px, 1vh, 12px);
+  color: var(--text-accent);
+  font-family: var(--font-pixel);
+  font-size: clamp(0.6875rem, 0.55rem + 0.6vw, 0.875rem);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+
+.hero__lede {
+  max-width: 30rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__actions .btn .icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ---------- Random moments ---------- */
+
+.moments {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1vh, 10px);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 1.6vh, 16px);
+  border: 3px solid var(--pixel-outline);
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  box-shadow: 6px 6px 0 0 var(--pixel-shadow);
+}
+
+.moments__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.moments__title {
+  color: var(--text);
+  font-size: clamp(0.6875rem, 0.55rem + 0.3vw, 0.75rem);
+  letter-spacing: 0.04em;
+}
+
+.moments__note {
+  color: var(--text-muted);
+  font-size: clamp(0.8125rem, 0.76rem + 0.15vw, 0.875rem);
+  line-height: 1.6;
+}
+
+/* Base card layout (phones, tablets, short windows): poster left,
+   caption right — the full caption always fits beside the poster.
+   Tall desktop switches to 3-column poster cards further below. */
+.reel-cards {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-content: space-between;
+  align-items: start;
+  min-height: 0;
+}
+
+.reel-cards > li {
+  min-width: 0;
+  animation: card-pop var(--dur-base) var(--ease-out) both;
+}
+
+.reel-cards > li:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.reel-cards > li:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reel-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 100%;
+  color: var(--text);
+  transition: transform var(--dur-fast) var(--ease-step);
+}
+
+.reel-card__frame {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 92px;
+  overflow: hidden;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 3px var(--pixel-outline), 4px 4px 0 3px var(--pixel-shadow);
+  transition: box-shadow var(--dur-fast) ease;
+}
+
+.reel-card__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-card__play {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-vanilla);
+  background: var(--color-ink);
+  color: var(--color-vanilla);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+.reel-card__play .icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.reel-card__caption {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  color: var(--text);
+  font-size: clamp(0.6875rem, 0.64rem + 0.15vw, 0.8125rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.reel-card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.reel-card:hover .reel-card__frame {
+  box-shadow: 0 0 0 3px var(--pixel-outline), 7px 7px 0 3px var(--pixel-shadow-strong);
+}
+
+.reel-card:hover .reel-card__play {
+  background: var(--color-raspberry);
+}
+
+.reel-card:hover .reel-card__caption {
+  color: var(--text-accent);
+}
+
+.reel-card:active {
+  transform: translate(1px, 1px);
+}
+
+.reel-card:focus-visible {
+  outline-offset: 4px;
+}
+
+.moments__empty {
+  padding: 12px;
+  border: 3px solid var(--pixel-outline);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.moments__empty code {
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: 0.6875rem;
+}
+
+/* ---------- Ambient pixel particles + entrances ---------- */
+
+.home-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-main,
+.home-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.home-particle {
+  position: absolute;
+  bottom: -14px;
+  left: var(--x, 50%);
+  width: 7px;
+  height: 7px;
+  background: var(--color-raspberry);
+  opacity: 0;
+  animation: particle-rise var(--d, 12s) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+.home-particle--g {
+  background: var(--color-grapefruit);
+}
+
+.home-particle--v {
+  background: var(--color-vanilla);
+  border: 1px solid var(--pixel-outline);
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-108vh);
+    opacity: 0;
+  }
+}
+
+.hero__copy {
+  animation: rise-in var(--dur-slow) var(--ease-out) both;
+}
+
+.moments {
+  animation: rise-in var(--dur-slow) var(--ease-out) 80ms both;
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Footer: NANNYAGRAM squared-heart train ---------- */
+
+.home-footer .site-footer__inner {
+  padding: 0;
+}
+
+.footer-marquee {
+  overflow: hidden;
+  padding-block: 9px;
+}
+
+.footer-track {
+  display: flex;
+  width: max-content;
+  animation: footer-train 36s linear infinite;
+}
+
+.footer-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.footer-word {
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Squared pixel hearts: inline SVG sprite (icon-pixel-heart) at 21x18. */
+.footer-heart {
+  flex: none;
+  width: 21px;
+  height: 18px;
+  shape-rendering: crispEdges;
+}
+
+.footer-heart--g {
+  --pixel-heart: var(--color-grapefruit);
+  --pixel-heart-hi: var(--color-raspberry);
+}
+
+@keyframes footer-train {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Wide desktop: keep the eyebrow quote on one line (fitted 10px). */
+@media (min-width: 1280px) {
+  .hero__eyebrow {
+    font-size: 0.625rem;
+  }
+
+  .hero__eyebrow > span:last-child {
+    white-space: nowrap;
+  }
+}
+
+/* Short phones: tighten the boxed panels so captions stay on screen. */
+@media (max-width: 640px), (max-height: 700px) {
+  .hero__copy {
+    padding: 6px 10px;
+  }
+
+  .moments {
+    padding: 6px 10px;
+  }
+
+  .home-header .site-header__inner {
+    padding-block: 3px;
+  }
+
+  /* Icon-only Roll button on small screens so the moments head never wraps. */
+  .moments__head {
+    flex-wrap: nowrap;
+  }
+
+  .moments__head .btn span {
+    display: none;
+  }
+
+  .hero__title-pixel {
+    margin-top: 4px;
+  }
+
+  .hero__lede {
+    line-height: 1.6;
+  }
+
+  /* One-screen budget on short screens: drop the least critical lines of
+     copy, and lay cards out as poster-left / caption-right rows so each
+     full caption actually fits beside its poster. */
+  .hero__lede,
+  .moments__note,
+  .hero__eyebrow {
+    display: none;
+  }
+
+  .hero__title {
+    font-size: 1rem;
+  }
+
+  .hero__copy {
+    gap: 6px;
+  }
+
+  .hero__actions .btn {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .reel-card__frame {
+    width: 47px;
+    height: 84px;
+  }
+
+  .reel-card__play {
+    left: 3px;
+    bottom: 3px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .reel-card__caption {
+    -webkit-line-clamp: 5;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Very short viewports (phone browser chrome, landscape): drop the pixel
+   title line and shrink frames so row 3 captions stay inside the panel. */
+@media (max-height: 640px) {
+  .hero__title {
+    font-size: 1.125rem;
+  }
+
+  .hero__title-pixel {
+    display: none;
+  }
+
+  .reel-card__frame {
+    width: 36px;
+    height: 64px;
+  }
+
+  .reel-card__caption {
+    line-height: 1.45;
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ---------- Wider screens: copy left, moments right ---------- */
+
+@media (min-width: 960px) {
+  .home-main {
+    padding-block: clamp(10px, 3vh, 36px);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    grid-template-rows: none;
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+  }
+
+  .hero__copy {
+    padding-block: 8px;
+  }
+
+  .moments {
+    justify-content: center;
+  }
+
+  .reel-cards {
+    flex: 0 1 auto;
+    align-content: center;
+  }
+}
+
+/* Tall desktop only: three poster cards with the caption as a boxed
+   ticket attached under each frame (always on the card's panel). */
+@media (min-width: 960px) and (min-height: 821px) {
+  .reel-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 16px);
+    align-content: center;
+  }
+
+  .reel-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .reel-card__frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .reel-card__caption {
+    flex: none;
+    font-size: 0.6875rem;
+    -webkit-line-clamp: 8;
+    padding: 8px;
+    border: 2px solid var(--pixel-outline);
+    border-top: none;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+}

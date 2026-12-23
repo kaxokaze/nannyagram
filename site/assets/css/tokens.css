@@ -1,0 +1,144 @@
+/* NANNYAGRAM design tokens — a Minecraft-flavoured pixel system in the fixed
+   brand palette. Vanilla is the default canvas; dark is opt-in. */
+
+:root {
+  color-scheme: light;
+
+  /* Fixed brand colour system — do not change these hex values. */
+  --color-grapefruit: #DA6C81;
+  --color-vanilla: #F5E9D0;
+  --color-raspberry: #BF2B54;
+  --color-ink: #2A2022;
+  --color-muted-ink: #756467;
+  --color-surface: #FFF9EF;
+
+  /* Semantic surfaces — light theme */
+  --canvas: var(--color-vanilla);
+  --surface: var(--color-surface);
+  --text: var(--color-ink);
+  /* Semantic text tones are deepened mixes of the brand hues so body copy
+     clears 4.5:1 on Vanilla; the brand tokens above stay exact. */
+  --text-muted: color-mix(in srgb, var(--color-muted-ink) 72%, var(--color-ink));
+  --text-accent: color-mix(in srgb, var(--color-raspberry) 86%, var(--color-ink));
+  --accent: var(--color-raspberry);
+  --accent-hover: color-mix(in srgb, var(--color-raspberry) 88%, var(--color-ink));
+  --accent-press: color-mix(in srgb, var(--color-raspberry) 80%, var(--color-ink));
+  --on-accent: var(--color-vanilla);
+  --accent-soft: color-mix(in srgb, var(--color-grapefruit) 20%, var(--canvas));
+
+  --line: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-ink) 38%, transparent);
+  --wash: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  --wash-strong: color-mix(in srgb, var(--color-ink) 12%, transparent);
+
+  --focus-ring: var(--color-ink);
+  --focus-on-media: var(--color-surface);
+  --scrim: 42 32 34; /* rgb triplet for media overlays (Ink) */
+  --pixel-heart: var(--color-raspberry);
+  --pixel-heart-hi: var(--color-grapefruit);
+
+  /* Pixel construction — hard edges, blocky outlines, offset shadows. */
+  --pixel-unit: 4px;
+  --pixel-radius: 0px;
+  --pixel-outline: var(--color-ink);
+  --pixel-outline-soft: color-mix(in srgb, var(--color-ink) 26%, transparent);
+  --pixel-shadow: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  --pixel-shadow-strong: color-mix(in srgb, var(--color-ink) 58%, transparent);
+  --pixel-highlight: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --pixel-shade: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --pixel-grid:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-ink) 5%, transparent) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-ink) 5%, transparent) 0 1px,
+      transparent 1px 24px
+    );
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', 'Courier New', ui-monospace, monospace;
+  /* Every word on the site is set in the Minecraft pixel face. */
+  --font-ui: 'Press Start 2P', 'Courier New', ui-monospace, monospace;
+
+  /* Shape — kept as tokens so older selectors stay honest. */
+  --radius-sm: var(--pixel-radius);
+  --radius-md: var(--pixel-radius);
+  --radius-lg: var(--pixel-radius);
+  --radius-frame: var(--pixel-radius);
+  --radius-pill: var(--pixel-radius);
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --gutter: clamp(12px, 4vw, 32px);
+  --content-max: 1280px;
+  --header-height: 52px;
+
+  /* Elevation — hard offset blocks, no blur. */
+  --shadow-card: 4px 4px 0 0 var(--pixel-shadow);
+  --shadow-lift: 6px 6px 0 0 var(--pixel-shadow-strong);
+  --shadow-frame: 8px 8px 0 0 var(--pixel-shadow);
+  --shadow-cta: 5px 5px 0 0 var(--color-ink);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-step: steps(4, end);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+}
+
+/* Dark theme — Ink-derived deep surfaces, Vanilla text, Grapefruit accent. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #1B1315;
+  --surface: #261C1E;
+  --text: var(--color-vanilla);
+  --text-muted: #C4B0B1;
+  --text-accent: var(--color-grapefruit);
+  --accent-soft: color-mix(in srgb, var(--color-grapefruit) 18%, var(--canvas));
+
+  --line: rgba(245, 233, 208, 0.14);
+  --line-strong: rgba(245, 233, 208, 0.34);
+  --wash: rgba(245, 233, 208, 0.08);
+  --wash-strong: rgba(245, 233, 208, 0.15);
+
+  --focus-ring: var(--color-vanilla);
+  --pixel-heart: var(--color-grapefruit);
+  --pixel-heart-hi: var(--color-raspberry);
+  --pixel-outline: var(--color-vanilla);
+  --pixel-outline-soft: rgba(245, 233, 208, 0.28);
+  --pixel-shadow: rgba(0, 0, 0, 0.62);
+  --pixel-shadow-strong: rgba(0, 0, 0, 0.82);
+  --pixel-highlight: rgba(245, 233, 208, 0.16);
+  --pixel-shade: rgba(0, 0, 0, 0.34);
+  --pixel-grid:
+    repeating-linear-gradient(
+      0deg,
+      rgba(245, 233, 208, 0.05) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(245, 233, 208, 0.05) 0 1px,
+      transparent 1px 24px
+    );
+
+  --shadow-card: 4px 4px 0 0 var(--pixel-shadow);
+  --shadow-lift: 6px 6px 0 0 var(--pixel-shadow-strong);
+  --shadow-frame: 8px 8px 0 0 var(--pixel-shadow);
+  --shadow-cta: 5px 5px 0 0 rgba(0, 0, 0, 0.7);
+}

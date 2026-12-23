@@ -1,0 +1,29 @@
+{
+  "name": "nannyagram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NANNYAGRAM — Arpit's Minecraft-pixel love-reel corner: a non-scrolling home with random reel cards and a full-viewport virtualized Reels player.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs site 5173",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist 4173",
+    "lint": "eslint .",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test",
+    "verify": "npm run build && node scripts/verify.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,146 @@
+/* NANNYAGRAM about — made with love by Arpit, for Nabiya. */
+
+body.about-page {
+  background: var(--pixel-grid), var(--canvas);
+}
+
+/* The about page scrolls, so the wordmark may wrap instead of forcing
+   the document wide on narrow screens. */
+body.about-page .wordmark > span:last-child {
+  white-space: normal;
+}
+
+body.about-page .nav-link {
+  white-space: normal;
+}
+
+.about-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  animation: page-in 0.55s var(--ease-out);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+body.is-leaving .about-shell {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.about-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(20px, 4vh, 44px) var(--gutter) 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+}
+
+.about-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+  line-height: 1.5;
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--color-grapefruit) 42%, transparent);
+}
+
+.about-title__heart {
+  width: 40px;
+  height: 34px;
+  flex: none;
+  shape-rendering: crispEdges;
+}
+
+.about-note {
+  max-width: 34rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.about-profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .about-profiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 18px;
+  border: 4px solid var(--pixel-outline);
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  box-shadow: 6px 6px 0 0 var(--pixel-shadow);
+}
+
+.profile-card__pfp {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border: 3px solid var(--color-ink);
+  background: var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-raspberry);
+}
+
+.profile-card__pfp--nabiya {
+  object-position: center 22%;
+  box-shadow: 4px 4px 0 0 var(--color-grapefruit);
+}
+
+.profile-card__name {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.profile-card__role {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.profile-card__btn {
+  width: 100%;
+  max-width: 240px;
+}
+
+.profile-card__btn--nabiya {
+  background: var(--color-grapefruit);
+  color: var(--color-ink);
+}
+
+.profile-card__btn--nabiya:hover {
+  background: color-mix(in srgb, var(--color-grapefruit) 84%, var(--color-vanilla));
+}
+
+.about-footer .site-footer__inner {
+  justify-content: space-between;
+}
+
+.about-copy {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+body.about-page .cat-widget {
+  bottom: 51px;
+}

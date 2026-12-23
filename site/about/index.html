@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About — NANNYAGRAM</title>
+    <meta name="description" content="NANNYAGRAM — made with love by Arpit, for Nabiya. Find us on Instagram." />
+    <meta name="theme-color" content="#F5E9D0" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('nannya:theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        /* Storage blocked — keep the light default. */
+      }
+    </script>
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/about.css" />
+    <script type="module" src="../assets/js/about.js"></script>
+  </head>
+  <body class="about-page">
+    <div class="load-veil" id="load-veil" aria-hidden="true">
+      <div class="load-veil__box">
+        <img class="load-veil__cat" src="../assets/img/cat/cat_idle_1.png" width="128" height="128" alt="" />
+        <p class="load-veil__word pixel" data-detect-ignore="all-caps-body">NANNYAGRAM</p>
+        <div class="load-veil__bar"><span class="load-veil__fill"></span></div>
+        <p class="load-veil__hint pixel" data-detect-ignore="all-caps-body">loading love</p>
+      </div>
+    </div>
+    <noscript><style>.load-veil{display:none}</style></noscript>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="about-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="wordmark" href="../" aria-label="NANNYAGRAM — home">
+            <span class="wordmark__mark" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-pixel-heart"></use></svg></span>
+            <span data-detect-ignore="text-occlusion">NANNYA<span class="wordmark__gram">GRAM</span></span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="../">Home</a>
+            <a class="nav-link" href="../reels/">Reels</a>
+            <a class="nav-link nav-link--about" href="./" aria-current="page">About</a>
+          </nav>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch to dark theme">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-moon"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="about-main" id="main">
+        <h1 class="about-title pixel" data-detect-ignore="all-caps-body">
+          <span>Made with</span>
+          <svg class="about-title__heart" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-pixel-heart"></use></svg>
+          <span>by Arpit</span>
+        </h1>
+        <p class="about-note">
+          This little Minecraft-pixel corner of the internet was built reel by reel, because somebody
+          smiled at her phone and the whole day got better.
+        </p>
+
+        <div class="about-profiles">
+          <section class="profile-card" aria-labelledby="profile-arpit">
+            <img class="profile-card__pfp" src="../assets/img/arpit-pfp.jpg" alt="Arpit" width="240" height="240" />
+            <h2 class="profile-card__name pixel" id="profile-arpit">Arpit</h2>
+            <p class="profile-card__role">The one who built this</p>
+            <a
+              class="btn btn--primary profile-card__btn"
+              href="https://www.instagram.com/arptshram1"
+              data-detect-ignore="all-caps-body"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-instagram"></use></svg>
+              <span>Instagram</span>
+            </a>
+          </section>
+
+          <section class="profile-card" aria-labelledby="profile-nabiya">
+            <img class="profile-card__pfp profile-card__pfp--nabiya" src="../assets/img/posters/nabiya-12.jpg" alt="Nabiya" width="540" height="960" />
+            <h2 class="profile-card__name pixel" id="profile-nabiya">Nabiya</h2>
+            <p class="profile-card__role">The reason this exists</p>
+            <a
+              class="btn btn--primary profile-card__btn profile-card__btn--nabiya"
+              href="https://www.instagram.com/ghosttkiss_"
+              data-detect-ignore="all-caps-body"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-instagram"></use></svg>
+              <span>Instagram</span>
+            </a>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer about-footer">
+        <div class="site-footer__inner">
+          <p class="about-copy">© 2026 Arpit. All rights reserved.</p>
+          <a class="footer-link" href="../">Back home
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="../assets/img/icons.svg#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
