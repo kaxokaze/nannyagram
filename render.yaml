@@ -1,0 +1,17 @@
+# Render Blueprint — Nannyagram static site.
+# Deploy: dashboard.render.com -> New -> Blueprint -> pick this repo, or
+# use the direct blueprint URL:
+#   https://dashboard.render.com/blueprints/new?repo=https://github.com/kaxokaze/nannyagram
+services:
+  - type: web
+    name: nannyagram
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: dist
+    routes:
+      - type: redirect
+        source: /reels
+        destination: /reels/
+      - type: redirect
+        source: /about
+        destination: /about/
